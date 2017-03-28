@@ -66,7 +66,42 @@ awk '
 ' *.ioe > ensembl_hg19.events.ioe
 ```
 
-IMPORTANT: In this ocassion we have used Ensembl. If the user decide to use RefSeq annotation, we suggest to use the --pooled-genes option. RefSeq genes are labeled according to the mRNA sequences they contain, not by the gene locus. This could cause that the same id is mapped to two different places in the genome. Also, sometimes two overlapping isoforms that share some exon or splice-sites are labelled as different genes. The pooled-genes option redefines a gene as a locus with transcripts on the same strand that overlap each other in genome extent and share at least one splice-site pairwise. This would not merge intronic genes with their hosts, nested genes, or overlapping genes in opposite strands. These issues are a big deal to calculate events and estimate PSIs, since you would be assigning wrong contributions to the events because those transcripts should be considered together as part of the same gene. There are also cases like that in Gencode and Ensembl annotation, although it is less severe.
+IMPORTANT: In this ocassion we have used Ensembl. If the user decide to use RefSeq annotation, we suggest to use the --pooled-genes option. RefSeq genes are labeled according to the mRNA sequences they contain, not by the gene locus. This could cause that the same id is mapped to two different places in the genome. Also, sometimes two overlapping isoforms that share some exon or splice-sites are labelled as different genes. The pooled-genes option redefines a gene as a locus with transcripts on the same strand that overlap each other in genome extent and share at least one splice-site pairwise. These issues are a big deal to calculate events and estimate PSIs, since you would be assigning wrong contributions to the events because those transcripts should be considered together as part of the same gene. There are also cases like that in Gencode and Ensembl annotation, although it is less severe.
+
+With the ioe file generated with the event cordinates, we are ready to obtain their PSI values:
+
+```
+python ~/SUPPA/suppa.py psiPerEvent -i ensembl_hg19.events.ioe -e iso_tpm_formatted.txt -o TRA2_events
+```
+
+The generated file (TRA2_events.psi) contains the PSI values per event and sample. In Best et al, they identify and validated [53 human splicing factors](http://www.nature.com/article-assets/npg/ncomms/2014/140911/ncomms5760/extref/ncomms5760-s3.xlsx) which AS has been after Tra2 protein depletion. Let's choose one of them: CHEK1 (ENSG00000149554), which encodes a key DNA damage response protein. They describe a decrease in the inclusion of exon chr11:125497502-125497725 of this gene. Taking into account that SRR1513329,SRR1513330 and SRR1513331 are negative controls and SRR1513332,SRR1513333 and SRR1513334 are the ones with the depletion of TRA2 proteins, we look for the SE event associated to this exon in our file:
+
+```
+Event_ID	SRR1513329	SRR1513330	SRR1513331	SRR1513332	SRR1513333	SRR1513334
+ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+	0.7471194793	0.7892328982	0.781078454	0.4554597402	0.4493233894	0.4237912839
+
+```
+
+We see that, indeed, this decrease is also occurring in our data.
+
+## Differential splicing analysis
+
+SUPPA provides another tool for performing a differential splicing analysis between multiple conditions. With our PSI file, we just need to provide the TPM and the PSI of our samples in separate files according to the condition. The user can easily perform this with the following:
+
+```
+#Split the PSI and TPM files between the 2 conditions:
+~/scripts/split_file.R iso_tpm_formatted.txt SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_iso.tpm TRA2_KD_iso.tpm -i
+~/scripts/split_file.R events.psi SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_events.psi TRA2_KD_events.psi -e
+```
+
+This creates a separate file (PSI and TPM per condition). Now, we are ready to perform the differential splicing analysis:
+
+```
+python ~/SUPPA/suppa.py diffSplice -m empirical -gc -i ./annotation/ensembl_hg19.events.ioe -p TRA2_KD_events.psi TRA2_NC_events.psi -e TRA2_KD_iso.tpm TRA2_NC_iso.tpm -o TRA2_diffSplice
+```
+
+
+
 
 
 
