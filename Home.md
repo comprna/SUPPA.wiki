@@ -17,21 +17,38 @@ There are several tools for transcript quantification (this is an interesting [r
 Like many tools for alignment of mapping, Salmon needs to generate first an index with the transcript annotation (IMPORTANT: the index has to be created on the transcriptome, not on the genome. If you see that the index creation is taking too much time or memory, maybe you are using a genome instead). Again, there are different annotations (UCSC, Gencode, RefSeq...)  and different versions. The user should think which one fits better for his analysis. In this example, we are going to use [Ensembl hg19](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/hg19_EnsenmblGenes_sequence_ensenmbl.fasta.gz). Once it is downloaded and unzipped, we can now generate the index with Salmon:
 
 ```
-#Sometimes is necessary to explicitly export the libraries to LD_LIBRARY_PATH
+# Sometimes is necessary to explicitly export the libraries to LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=~/salmon/lib:$LD_LIBRARY_PATH
 ~/salmon/bin/salmon index -t hg19_EnsenmblGenes_sequence_ensenmbl.fasta -i Ensembl_hg19_salmon_index
 ```
 
 ### Quantification
 
-Once it has finished, we are ready to run the quantification. Since our reads are in FASTQ files, we are going to make use of the [quasi-mapping-based mode](http://salmon.readthedocs.io/en/latest/salmon.html#quasi-mapping-based-mode-including-lightweight-alignment). In order to get details about the different parameters, you have an extended tutorial [here](http://salmon.readthedocs.io/en/latest/salmon.html#quasi-mapping-based-mode-including-lightweight-alignment)
+Once it has finished, we are ready to run the quantification. Since our reads are in FASTQ files, we are going to make use of the [quasi-mapping-based mode](http://salmon.readthedocs.io/en/latest/salmon.html#quasi-mapping-based-mode-including-lightweight-alignment). In order to get details about the different parameters, you have an extended [tutorial](http://salmon.readthedocs.io/en/latest/salmon.html#quasi-mapping-based-mode-including-lightweight-alignment) about Salmon.
 
 ```
-#Example for SRR1513329
-~/salmon/bin/salmon quant -i Ensembl_hg19_salmon_index -l ISF -1 SRR1513329_1.fastq -2 SRR1513329_1.fastq -p 4 -o SRR1513329
+# Example for SRR1513329
+~/salmon/bin/salmon quant -i Ensembl_hg19_salmon_index -l ISF --gcBias -1 SRR1513329_1.fastq -2 SRR1513329_1.fastq -p 4 -o SRR1513329
 ```
 
-After running the quantification for each one of the samples you should obtain an output like this, in which you will have 
+As we said at the beginning, we want the TPM values of the isoforms. SUPPA includes a script for the extraction of this column of the Salmon output (4th columns from quant.sf files)
+
+
+```
+# It requires pandas library (pip install pandas)
+# -k indicates the row used as index
+# -f indicates the column to be extracted from the Salmon output
+python2 ~/SUPPA/multipleFieldSelection.py -i ~/Salmon_output/*/quant.sf -k 1 -f 4 -o iso_tpm.txt
+```
+
+For the calculation of the events, SUPPA requires a GTF file. Here we provide one from [Ensembl](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/Homo_sapiens.GRCh37.75.formatted.gtf.gz). The transcripts ids in our iso_tpm file should be equal as the ids in the GTF. We have a small script in R for formatting this ids
+
+```
+~/Rscript ~/scripts/format_Ensembl_ids.R iso_tpm.txt
+```
+
+[Here](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/iso_tpm_formatted.txt.gz) we provide the file already formatted with the TPM of the isoforms.
+
 
 
 
