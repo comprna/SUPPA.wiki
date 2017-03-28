@@ -84,7 +84,7 @@ ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+	0.7471194793	
 
 We see that, indeed, this decrease is also occurring in our data.
 
-## Differential splicing analysis
+## Differential splicing
 
 
 
