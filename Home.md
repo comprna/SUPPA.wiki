@@ -86,10 +86,12 @@ We see that, indeed, this decrease is also occurring in our data.
 
 ## Differential splicing analysis
 
+
+
 SUPPA provides another tool for performing a differential splicing analysis between multiple conditions. With our PSI file, we just need to provide the TPM and the PSI of our samples in separate files according to the condition. The user can easily perform this with the following:
 
 ```
-#Split the PSI and TPM files between the 2 conditions:
+# Split the PSI and TPM files between the 2 conditions:
 ~/scripts/split_file.R iso_tpm_formatted.txt SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_iso.tpm TRA2_KD_iso.tpm -i
 ~/scripts/split_file.R events.psi SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_events.psi TRA2_KD_events.psi -e
 ```
@@ -99,6 +101,19 @@ This creates a separate file (PSI and TPM per condition). Now, we are ready to p
 ```
 python ~/SUPPA/suppa.py diffSplice -m empirical -gc -i ./annotation/ensembl_hg19.events.ioe -p TRA2_KD_events.psi TRA2_NC_events.psi -e TRA2_KD_iso.tpm TRA2_NC_iso.tpm -o TRA2_diffSplice
 ```
+
+Two files will be created: TRA2_diffSplice.dpsi and TRA2_diffSplice.psivec. The former gives the DeltaPSI as the difference of the mean PSI between conditions, and the p_value of this difference. The latter is for the following step (Cluster analysis). We checked the previous event on TRA2_diffSplice.dpsi:
+
+```
+Event_ID	TRA2_KD_events-TRA2_NC_events_dPSI	TRA2_KD_events-TRA2_NC_events_p-val
+ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+	0.32961880600000004	0.0
+```
+
+We see the dPSI change and a really low p value, close to zero. So, we can conclude that this events is differentially spliced between this conditions.
+
+
+
+
 
 
 
