@@ -1,1 +1,5 @@
 * [Transcript quantification](https://github.com/comprna/SUPPA/wiki#transcript-quantification)
+  * [Index](https://github.com/comprna/SUPPA/wiki#index)
+  * [Quantification](https://github.com/comprna/SUPPA/wiki#quantification)
+* [Event calculation](https://github.com/comprna/SUPPA/wiki#event-calculation)
+* [Differential splicing](https://github.com/comprna/SUPPA/wiki#differential-splicing)
