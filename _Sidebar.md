@@ -3,3 +3,4 @@
   * [Quantification](https://github.com/comprna/SUPPA/wiki#quantification)
 * [Event calculation](https://github.com/comprna/SUPPA/wiki#event-calculation)
 * [Differential splicing](https://github.com/comprna/SUPPA/wiki#differential-splicing)
+* [References](https://github.com/comprna/SUPPA/wiki#references)
