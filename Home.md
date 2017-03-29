@@ -77,15 +77,21 @@ The generated file (TRA2_events.psi) contains the PSI values per event and sampl
 
 ![53 splicing factors](https://cloud.githubusercontent.com/assets/23315833/24449710/7f48fcc0-1478-11e7-8add-9bc946329244.png)
 
-Taking into account that SRR1513329,SRR1513330 and SRR1513331 are negative controls and SRR1513332,SRR1513333 and SRR1513334 are the ones with the depletion of TRA2 proteins, we look for the SE event associated to this exon in our file:
+Taking into account that SRR1513329,SRR1513330 and SRR1513331 are negative controls (NC) and SRR1513332,SRR1513333 and SRR1513334 are the ones with the depletion of TRA2 proteins (KD), we look for the SE event associated to this exon in our file:
 
 ```
 Event_ID	SRR1513329	SRR1513330	SRR1513331	SRR1513332	SRR1513333	SRR1513334
 ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+	0.7471194793	0.7892328982	0.781078454	0.4554597402	0.4493233894	0.4237912839
-
 ```
 
-We see that, indeed, this decrease is also occurring in our data.
+We provide and auxiliary script to generate boxplots with the PSI values of an event (the user should indicate which samples belong to one condition or another):
+
+```
+python ~/scripts/generate_boxplot_event.py -i events.psi -e "ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+" -g 1-3,4-6 -c NC,KD -o /home/juanluis/Desktop/Work/Master_class/
+```
+![CHEK1 Boxplot PSI](https://cloud.githubusercontent.com/assets/23315833/24456791/6a4f2724-1494-11e7-8703-06d35a3309ea.png)
+
+Indeed, we see that this decrease is also occurring in our PSI values generated with SUPPA.
 
 ## Differential splicing
 
