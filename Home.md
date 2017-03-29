@@ -34,10 +34,10 @@ Once it has finished, we are ready to run the quantification. Since our reads ar
 As we mentioned at the beginning, we want the TPM values of the isoforms. SUPPA includes a script for the extraction of this column of the Salmon output (4th columns from quant.sf files)
 
 ```
-# It requires python 2 and pandas library (pip install pandas)
+# It requires python3 and pandas library (pip install pandas)
 # -k indicates the row used as index
 # -f indicates the column to be extracted from the Salmon output
-python2 ~/SUPPA/multipleFieldSelection.py -i ~/Salmon_output/*/quant.sf -k 1 -f 4 -o iso_tpm.txt
+python ~/SUPPA/multipleFieldSelection.py -i ~/Salmon_output/*/quant.sf -k 1 -f 4 -o iso_tpm.txt
 ```
 
 For the calculation of the events, SUPPA requires a GTF file. Here we provide one from [Ensembl](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/Homo_sapiens.GRCh37.75.formatted.gtf.gz). The transcripts ids in our iso_tpm file should be equal as the ids in the GTF. We have a small script in R for formatting this ids
