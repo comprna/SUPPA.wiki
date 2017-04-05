@@ -113,6 +113,10 @@ python ~/SUPPA/suppa.py diffSplice -m empirical -gc -i ./annotation/ensembl_hg19
 
 Two files will be created: TRA2_diffSplice.dpsi and TRA2_diffSplice.psivec. The former gives the DeltaPSI as the difference of the mean PSI between conditions, and the p_value of this difference. The latter is for the clustering analysis. We can check how is the distribution of the PSI along the expression of the events:
 
+![MA_plot](https://cloud.githubusercontent.com/assets/23315833/24726629/6693d458-1a53-11e7-9715-0adad1539861.jpeg)
+
+We observe that the smaller the expression, the greater the DeltaPSI has to be in order to detected as significant
+
 We checked the previous event on TRA2_diffSplice.dpsi:
 
 ```
