@@ -115,9 +115,7 @@ Two files will be created: TRA2_diffSplice.dpsi and TRA2_diffSplice.psivec. The 
 
 ![MA_plot](https://cloud.githubusercontent.com/assets/23315833/24729445/81aeae92-1a5e-11e7-9432-a0e7433547a7.jpeg)
 
-We observe that the smaller the expression, the greater the DeltaPSI has to be in order to detected as significant
-
-We checked the previous event on TRA2_diffSplice.dpsi:
+We observe that the smaller the expression, the greater the DeltaPSI has to be in order to be detected as significant. Our event of CHEK1 is included in our cloud of significant blue dots. We can check his value on TRA2_diffSplice.dpsi:
 
 ```
 Event_ID	TRA2_KD_events-TRA2_NC_events_dPSI	TRA2_KD_events-TRA2_NC_events_p-val
