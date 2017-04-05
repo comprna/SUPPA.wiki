@@ -111,7 +111,9 @@ This creates a separate file (PSI and TPM per condition). Now, we are ready to p
 python ~/SUPPA/suppa.py diffSplice -m empirical -gc -i ./annotation/ensembl_hg19.events.ioe -p TRA2_KD_events.psi TRA2_NC_events.psi -e TRA2_KD_iso.tpm TRA2_NC_iso.tpm -o TRA2_diffSplice
 ```
 
-Two files will be created: TRA2_diffSplice.dpsi and TRA2_diffSplice.psivec. The former gives the DeltaPSI as the difference of the mean PSI between conditions, and the p_value of this difference. The latter is for the following step (Cluster analysis). We checked the previous event on TRA2_diffSplice.dpsi:
+Two files will be created: TRA2_diffSplice.dpsi and TRA2_diffSplice.psivec. The former gives the DeltaPSI as the difference of the mean PSI between conditions, and the p_value of this difference. The latter is for the clustering analysis. We can check how is the distribution of the PSI along the expression of the events:
+
+We checked the previous event on TRA2_diffSplice.dpsi:
 
 ```
 Event_ID	TRA2_KD_events-TRA2_NC_events_dPSI	TRA2_KD_events-TRA2_NC_events_p-val
