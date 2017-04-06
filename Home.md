@@ -150,10 +150,10 @@ Finally, we can run the analysis of the differential transcript usage:
 #Run SUPPA
 python ~/SUPPA-testing/suppa.py diffSplice -m empirical -gc -i ./ensembl_hg19.isoforms.ioi -p ./TRA2_KD_iso.psi ./TRA2_NC_iso.psi -e ./TRA2_KD_iso.tpm ./TRA2_NC_iso.tpm -o ./TRA2_diffSplice_iso
 ```
-This is the [output](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/TRA2_diffSplice_iso.dpsi.gz). If we take a look on the transcript associated to our gene (CHEK1), we will see that there, in this occasion, there are 3 transcripts significant. One of them overlapps with the SE seen previously
+This is the [output](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/TRA2_diffSplice_iso.dpsi.gz). If we take a look on the transcript associated to our gene (CHEK1), we will see that there, in this occasion, there are 3 transcripts significant. Two of them overlap with the SE seen previously (ENST00000526937, ENST00000534070). Maybe that's the reason why now the dPSI is smaller on this transcripts, because it has been splitted among them (you can take a look on the transcripts associated to CHEK1 on the [UCSC Genome Browser](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr11%3A125494328%2D125501527&hgsid=587458411_LlqEajrcyZAJullbbSNKcCiov2Br):
 
 ```
-grep ENSG00000149554 TRA2_diffSplice_iso.dpsi 
+>grep ENSG00000149554 TRA2_diffSplice_iso.dpsi 
 ENSG00000149554;ENST00000278916	-0.0012407707	0.3686313686
 ENSG00000149554;ENST00000427383	-0.0139009432	0.3647067218
 ENSG00000149554;ENST00000428830	0.0055951176	0.3686313686
