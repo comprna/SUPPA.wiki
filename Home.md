@@ -93,7 +93,7 @@ python ~/scripts/generate_boxplot_event.py -i events.psi -e "ENSG00000149554;SE:
 
 Indeed, we see that this decrease is also occurring in our PSI values generated with SUPPA.
 
-## Differential splicing
+## Differential splicing with local events
 
 
 
@@ -110,20 +110,72 @@ This creates a separate file (PSI and TPM per condition). Now, we are ready to p
 ```
 python ~/SUPPA/suppa.py diffSplice -m empirical -gc -i ./annotation/ensembl_hg19.events.ioe -p TRA2_KD_events.psi TRA2_NC_events.psi -e TRA2_KD_iso.tpm TRA2_NC_iso.tpm -o TRA2_diffSplice
 ```
-
-Two files will be created: TRA2_diffSplice.dpsi and TRA2_diffSplice.psivec. The former gives the DeltaPSI as the difference of the mean PSI between conditions, and the p_value of this difference. The latter is for the clustering analysis. We can check how is the distribution of the PSI along the expression of the events:
+This is the [output](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/TRA2_diffSplice.dpsi.gz). The file TRA2_diffSplice.dpsi gives the DeltaPSI as the difference of the mean PSI between conditions, and the p_value of this difference. We can check how is the distribution of the PSI along the expression of the events (this is the [script](https://github.com/comprna/SUPPA/blob/master/scripts/Volcano_MA_plot.R) used for generating the following plot):
 
 ![MA_plot](https://cloud.githubusercontent.com/assets/23315833/24729445/81aeae92-1a5e-11e7-9432-a0e7433547a7.jpeg)
 
-We observe that the smaller the expression, the greater the DeltaPSI has to be in order to be detected as significant. Our event of CHEK1 is included in our cloud of significant blue dots. We can check his value on TRA2_diffSplice.dpsi:
+We observe that the smaller the expression, the greater the DeltaPSI has to be in order to be detected as significant. There is a total of 979 significant events (p_value < 0.05). Our event of CHEK1 is included in our cloud of significant blue dots. We can check the associated SE events to this gene on TRA2_diffSplice.dpsi:
 
 ```
-Event_ID	TRA2_KD_events-TRA2_NC_events_dPSI	TRA2_KD_events-TRA2_NC_events_p-val
-ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+	0.32961880600000004	0.0
+>grep ENSG00000149554 TRA2_diffSplice.dpsi | grep SE
+ENSG00000149554;SE:chr11:125495924-125496312:125496470-125496644:+	nan	1.0
+ENSG00000149554;SE:chr11:125496715-125497502:125497725-125499127:+	0.0	0.37795537799999995
+**ENSG00000149554;SE:chr11:125496728-125497502:125497725-125499127:+	0.32961880600000004	0.0**
+ENSG00000149554;SE:chr11:125514163-125514407:125514538-125523641:+	0.0021020729000000003	0.3806193806
+ENSG00000149554;SE:chr11:125514538-125523641:125523742-125525120:+	-0.0078827407	0.37795537799999995
+ENSG00000149554;SE:chr11:125525242-125526101:125526230-125545823:+	-0.2614825116	0.0774225774
 ```
 
-We see the dPSI change and a really low p value, close to zero. So, we can conclude that this events is differentially spliced between this conditions.
+We observe that the only one significant is the third event, that matches with the event measured in Best et al. So, we can confirm that this events is differentially spliced between this conditions.
 
+
+## Differential transcript usage
+
+We have developed a new option in SUPPA in order to test differential usage of transcripts. Transcript events are important as they can describe splicing variations that are complex and cannot be encapsulated in a simple event. It's based in the same method for differential splicing with events. We can perform the same analysis on our TRA2 data. First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
+
+```
+#Run SUPPA for obtaining the ioi file from the annotation (we will take a look just on the SE)
+python ~/SUPPA-testing/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms -e SE 
+```
+
+We need also to compute psi of the isoforms
+```
+python ~/SUPPA-testing/suppa.py psiPerIsoform -g ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -e ./iso_tpm_formatted.txt -o ./iso
+```
+
+Finally, we can run the analysis of the differential transcript usage:
+```
+#Split the PSI files between 2 conditions:
+/usr/bin/Rscript ~/scripts/split_file.R ./iso_isoform.psi SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_iso.psi TRA2_KD_iso.psi -i
+#Run SUPPA
+python ~/SUPPA-testing/suppa.py diffSplice -m empirical -gc -i ./ensembl_hg19.isoforms.ioi -p ./TRA2_KD_iso.psi ./TRA2_NC_iso.psi -e ./TRA2_KD_iso.tpm ./TRA2_NC_iso.tpm -o ./TRA2_diffSplice_iso
+```
+This is the [output](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/TRA2_diffSplice_iso.dpsi.gz). If we take a look on the transcript associated to our gene (CHEK1), we will see that there, in this occasion, there are 3 transcripts significant. One of them overlapps with the SE seen previously
+
+```
+grep ENSG00000149554 TRA2_diffSplice_iso.dpsi 
+ENSG00000149554;ENST00000278916	-0.0012407707	0.3686313686
+ENSG00000149554;ENST00000427383	-0.0139009432	0.3647067218
+ENSG00000149554;ENST00000428830	0.0055951176	0.3686313686
+ENSG00000149554;ENST00000438015	-0.0056191302	0.3686313686
+ENSG00000149554;ENST00000498122	-0.0519374527	0.18743756239999998
+ENSG00000149554;ENST00000524737	0.0061450515	0.3686313686
+ENSG00000149554;ENST00000525396	0.0409130748	0.2068931069
+**ENSG00000149554;ENST00000526937	0.10000802240000001	0.0474525475**
+ENSG00000149554;ENST00000527013	0.0015880468	0.3686313686
+ENSG00000149554;ENST00000528276	-0.0004250792	0.3686313686
+ENSG00000149554;ENST00000528761	0.0	0.3686313686
+ENSG00000149554;ENST00000531062	-0.0006220255000000001	0.3686313686
+ENSG00000149554;ENST00000531607	0.036123104700000006	0.20720945719999997
+**ENSG00000149554;ENST00000532449	-0.23419656989999998	0.0094905095**
+ENSG00000149554;ENST00000532669	0.0	0.3686313686
+ENSG00000149554;ENST00000533778	-0.0047879849	0.3686313686
+**ENSG00000149554;ENST00000534070	0.1200552391	0.0474525475**
+ENSG00000149554;ENST00000534685	0.0	0.3686313686
+ENSG00000149554;ENST00000544373	0.0023022994	0.3686313686
+```
+
+If we count the number of transcripts with differentially usage there is a total of 1.822, the double of the number of events. This evidence the fact that both analysis (events and transcripts) are complementary and don't necessary give the same information.
 
 
 
