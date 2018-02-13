@@ -2,7 +2,7 @@
   * [Index](https://github.com/comprna/SUPPA/wiki#index)
   * [Quantification](https://github.com/comprna/SUPPA/wiki#quantification)
 * [Event calculation](https://github.com/comprna/SUPPA/wiki#event-calculation)
-* [Differential splicing](https://github.com/comprna/SUPPA/wiki#differential-splicing)
+* [Differential splicing](https://github.com/comprna/SUPPA/wiki#differential-splicing-with-local-events)
 * [Cluster analysis](https://github.com/comprna/SUPPA/wiki#cluster-analysis)
 * [Differential transcript usage](https://github.com/comprna/SUPPA/wiki#differential-transcript-usage)
 * [References](https://github.com/comprna/SUPPA/wiki#references)
