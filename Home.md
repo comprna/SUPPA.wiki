@@ -158,7 +158,11 @@ In this work, we further validated this clusters performing motif enrichment ana
 
 ## Differential transcript usage
 
-We have developed a new option in SUPPA in order to test differential usage of transcripts. Transcript events are important as they can describe splicing variations that are complex and cannot be encapsulated in a simple event. It's based in the same method for differential splicing with events. We can perform the same analysis on our TRA2 data. First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
+We have developed a new option in SUPPA in order to test differential usage of transcripts. Transcript events are important as they can describe splicing variations that are complex and cannot be encapsulated in a simple event. It's based in the same method for differential splicing with events. We can perform the same analysis on our TRA2 data. 
+
+**IMPORTANT**: This functionality is still on test. If you want to try it, clone the "testing" branch.
+
+First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
 
 ```
 #Run SUPPA for obtaining the ioi file from the annotation (we will take a look just on the SE)
