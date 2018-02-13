@@ -150,11 +150,11 @@ ENSG00000140386;SE:chr15:77067458-77085574:77085732-77087621:-	2	0.36711447746	0
 ENSG00000140386;SE:chr15:77134272-77148151:77148217-77150150:-	2	0.343608286307	0.0542151802375	0.0548847391885	0.0383696931693
 ```
 
-We obtained 3 well-differentiated clusters (silhouette score = 0.572). Cluster 0 increased inclusion at late steps of differentiation and showed an enrichment in microexons (32 out of 115 events). In contrast, clusters 1 and 2 decreased inclusion with differentiation, and contained 2 out of 20 events, and no microexons, respectively.  These results are in agreement with previously observed enrichment of microexon inclusion in differentiated neurons in other works [7,8]. We provide the following script for generating this plots 
+We obtained 3 well-differentiated clusters (silhouette score = 0.572). Cluster 0 increased inclusion at late steps of differentiation and showed an enrichment in microexons (32 out of 115 events). In contrast, clusters 1 and 2 decreased inclusion with differentiation, and contained 2 out of 20 events, and no microexons, respectively.  These results are in agreement with previously observed enrichment of microexon inclusion in differentiated neurons in other works [7,8]. Extracted from [SUPPA2 paper](https://www.biorxiv.org/content/early/2017/12/15/086876), here we have how the different psi values in the clusters look like. In blue are the microexonic events (shorter than 28 nt):
 
 ![Cluster_plots](https://user-images.githubusercontent.com/23315833/36147804-eade2d1e-10b9-11e8-927d-8a9f1583987a.png)
 
-
+In this work, we further validated this clusters performing motif enrichment analysis between the regulated clusters in the events compared to non-regulated using another software developed in our lab [MoSEA](https://github.com/comprna/MoSEA). We show that this functionality is useful for identifying groups of events changing consistently and could open new ways of finding the biological meaning of alternative splicing changes
 
 ## Differential transcript usage
 
