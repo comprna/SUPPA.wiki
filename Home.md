@@ -125,8 +125,35 @@ ENSG00000149554;SE:chr11:125514163-125514407:125514538-125523641:+	0.00210207290
 ENSG00000149554;SE:chr11:125514538-125523641:125523742-125525120:+	-0.0078827407	0.37795537799999995
 ENSG00000149554;SE:chr11:125525242-125526101:125526230-125545823:+	-0.2614825116	0.0774225774
 ```
-
 We observe that the only one significant is the third event, that matches with the event measured in Best et al. So, we can confirm that this events is differentially spliced between this conditions.
+
+
+## Cluster analysis
+
+Using the PSI values in all samples, and the information of which events change significantly in at least one comparison, SUPPA2 calculates clusters of events using a density-based clustering. Density-based clustering has the advantage that it can put together into the same cluster events that even though they might not have similar PSI values, their behavior is similar across conditions. This functionality is specially useful for analyzing experiments with multiple conditions.
+
+We are gonna use SUPPA2 clustering on the following dataset from Busskamp et al 2014. In this work, a 4-day time-course of differentiation of human induced pluripotent stem cell (iPSCs) into bipolar neurons is analyzed. SUPPA2 offers two density-based clustering methods: DBSCAN [5] and OPTICS [6]. OPTICS is an optimization of DBSCAN and we expect to obtain better clustering, with more computing time. Since our data is not so big, we are gonna use of OPTICS.
+
+First, we need to run differential splicing step on this data. We learned before how to do this, so we provide the .dpsi and .psivec files (just using the skipping exon (SE) events). We run the following the command:
+
+```
+python ~/SUPPA/suppa.py clusterEvents --dpsi ~/additional_files/Busskamp_multicondition.SE.dpsi --psivec ~/additional_files/Busskamp_multicondition.SE.psivec --sig-threshold 0.05 --eps 0.2 --separation 0.11 -dt 0.2 --min-pts 10 --groups 1-3,4-6,7-9,10-12 -c OPTICS -o ~/Busskamp_OPTICS
+```
+This command generates two files: a .log file with the information of the clusters found and a .clustvec, with the events, their mean psi values per condition and the clusters association. If an event has no associated cluster it will be assigned to -1.
+
+```
+event_id  cluster_id  cond1_PSI_avg cond2_PSI_avg cond3_PSI_avg cond4_PSI_avg
+ENSG00000108176;SE:chr10:69583150-69587300:69587441-69597692:-	2	0.245977589185	0.0242424332922	0.0522646864829	0.0450961485589
+ENSG00000110906;SE:chr12:109895487-109895797:109895886-109898441:-	2	0.371902642559	0.0807209159074	0.116974207413	0.117733712549
+ENSG00000129946;SE:chr19:439030-439233:439491-440862:-	2	0.356220270706	0.0483798341422	0.0356880417646	0.0212254475686
+ENSG00000140386;SE:chr15:77067458-77085574:77085732-77087621:-	2	0.36711447746	0.0542151802375	0.0414659102421	0.0412346322595
+ENSG00000140386;SE:chr15:77134272-77148151:77148217-77150150:-	2	0.343608286307	0.0542151802375	0.0548847391885	0.0383696931693
+```
+
+We obtained 3 well-differentiated clusters (silhouette score = 0.572). Cluster 0 increased inclusion at late steps of differentiation and showed an enrichment in microexons (32 out of 115 events). In contrast, clusters 1 and 2 decreased inclusion with differentiation, and contained 2 out of 20 events, and no microexons, respectively.  These results are in agreement with previously observed enrichment of microexon inclusion in differentiated neurons in other works [7,8]. We provide the following script for generating this plots 
+
+![Cluster_plots](https://user-images.githubusercontent.com/23315833/36147804-eade2d1e-10b9-11e8-927d-8a9f1583987a.png)
+
 
 
 ## Differential transcript usage
@@ -177,29 +204,6 @@ ENSG00000149554;ENST00000544373	0.0023022994	0.3686313686
 
 If we count the number of transcripts with differentially usage there is a total of 1.822, the double of the number of events. This evidence the fact that both analysis (events and transcripts) are complementary and don't necessary give the same information.
 
-## Cluster analysis
-
-Using the PSI values in all samples, and the information of which events change significantly in at least one comparison, SUPPA2 calculates clusters of events using a density-based clustering. Density-based clustering has the advantage that it can put together into the same cluster events that even though they might not have similar PSI values, their behavior is similar across conditions. This functionality is specially useful for analyzing experiments with multiple conditions.
-
-We are gonna use SUPPA2 clustering on the following dataset from Busskamp et al 2014. In this work, a 4-day time-course of differentiation of human induced pluripotent stem cell (iPSCs) into bipolar neurons is analyzed. SUPPA2 offers two density-based clustering methods: DBSCAN [5] and OPTICS [6]. OPTICS is an optimization of DBSCAN and we expect to obtain better clustering, with more computing time. Since our data is not so big, we are gonna use of OPTICS.
-
-First, we need to run differential splicing step on this data. We learned before how to do this, so we provide the .dpsi and .psivec files (just using the skipping exon (SE) events). We run the following the command:
-
-```
-python ~/SUPPA/suppa.py clusterEvents --dpsi ~/additional_files/Busskamp_multicondition.SE.dpsi --psivec ~/additional_files/Busskamp_multicondition.SE.psivec --sig-threshold 0.05 --eps 0.2 --separation 0.11 -dt 0.2 --min-pts 10 --groups 1-3,4-6,7-9,10-12 -c OPTICS -o ~/Busskamp_OPTICS
-```
-This command generates two files: a .log file with the information of the clusters found and a .clustvec, with the events, their mean psi values per condition and the clusters association. If an event has no associated cluster it will be assigned to -1.
-
-```
-event_id  cluster_id  cond1_PSI_avg cond2_PSI_avg cond3_PSI_avg cond4_PSI_avg
-ENSG00000108176;SE:chr10:69583150-69587300:69587441-69597692:-	2	0.245977589185	0.0242424332922	0.0522646864829	0.0450961485589
-ENSG00000110906;SE:chr12:109895487-109895797:109895886-109898441:-	2	0.371902642559	0.0807209159074	0.116974207413	0.117733712549
-ENSG00000129946;SE:chr19:439030-439233:439491-440862:-	2	0.356220270706	0.0483798341422	0.0356880417646	0.0212254475686
-ENSG00000140386;SE:chr15:77067458-77085574:77085732-77087621:-	2	0.36711447746	0.0542151802375	0.0414659102421	0.0412346322595
-ENSG00000140386;SE:chr15:77134272-77148151:77148217-77150150:-	2	0.343608286307	0.0542151802375	0.0548847391885	0.0383696931693
-```
-
-We obtained 3 well-differentiated clusters (silhouette score = 0.572). Cluster 0 increased inclusion at late steps of differentiation and showed an enrichment in microexons (32 out of 115 events). In contrast, clusters 1 and 2 decreased inclusion with differentiation, and contained 2 out of 20 events, and no microexons, respectively.  These results are in agreement with previously observed enrichment of microexon inclusion in differentiated neurons in other works [7,8]. We provide the following script for generating this plots 
 
 ## References
 
