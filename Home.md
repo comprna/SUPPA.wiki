@@ -162,14 +162,14 @@ We have developed a new option in SUPPA in order to test differential usage of t
 
 **IMPORTANT**: This functionality is still on test. If you want to try it, clone the "testing" branch.
 
-First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
+We are going to come back again to our TRA2 data. First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
 
 ```
 #Run SUPPA for obtaining the ioi file from the annotation (we will take a look just on the SE)
 python ~/SUPPA-testing/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms -e SE 
 ```
+We need also to compute psi of the isoforms:
 
-We need also to compute psi of the isoforms
 ```
 python ~/SUPPA-testing/suppa.py psiPerIsoform -g ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -e ./iso_tpm_formatted.txt -o ./iso
 ```
