@@ -1,5 +1,4 @@
 
-# SUPPA2 tutorial
 
 In this section we are gonna explain the usual steps for analyzing the PSI changes between 2 conditions in an available and public dataset. We hope that this tutorial will give some kind of advice to users at the time of analyzing alternative splicing (AS) on their own datasets.
 
