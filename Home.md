@@ -1,14 +1,14 @@
 
-# SUPPA tutorial
+# SUPPA2 tutorial
 
 In this section we are gonna explain the usual steps for analyzing the PSI changes between 2 conditions in an available and public dataset. We hope that this tutorial will give some kind of advice to users at the time of analyzing alternative splicing (AS) on their own datasets.
 
-We are going to use the data included in [Best et al, 2015](http://www.nature.com/articles/ncomms5760)¹. In this work they analyze RNA-seq data for the knockdown of Tra2α and Tra2β in MDA-MB-231 cells and controls with 3 replicates per condition ([GSE59335](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59335)). These two RNA binding proteins have both been implicated in the regulation of AS. In this tutorial, we will show how to to study the impact on the transcriptome associated to the depletion of TRA2 using SUPPA. 
+We are going to use the data included in [Best et al, 2015](http://www.nature.com/articles/ncomms5760)¹. In this work they analyze RNA-seq data for the knockdown of Tra2α and Tra2β in MDA-MB-231 cells and controls with 3 replicates per condition ([GSE59335](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59335)). These two RNA binding proteins have both been implicated in the regulation of AS. In this tutorial, we will show how to to study the impact on the transcriptome associated to the depletion of TRA2 using SUPPA2. 
 
 
 ## Transcript quantification
 
-SUPPA obtains the inclusion levels of AS events exploiting transcript quantification. There are different measures for isoform quantification (counts, TMM, FPKM...). We strongly recommend the use of TPM (Transcripts Per Million), because is normalized for gene length first, and then for sequencing depth. This allows direct comparison between samples (check the following [video](https://www.youtube.com/watch?v=TTUrtCY2k-w) if you want to know more).
+SUPPA2 obtains the inclusion levels of AS events exploiting transcript quantification. There are different measures for isoform quantification (counts, TMM, FPKM...). We strongly recommend the use of TPM (Transcripts Per Million), because is normalized for gene length first, and then for sequencing depth. This allows direct comparison between samples (check the following [video](https://www.youtube.com/watch?v=TTUrtCY2k-w) if you want to know more).
 
 There are several tools for transcript quantification (this is an interesting [review](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-016-0881-8)² on this matter). Each one has different pros and cons and the user is free to use the one that fits better to his requirements. We recommend to use [Salmon](https://combine-lab.github.io/salmon/)³, because is one of the fastest methods for quantification without compromising accuracy and it also offers some other interesting options like GC bias correction or bootstrapping among others. The commands indicated here are oriented for using this tools.
 
@@ -31,7 +31,7 @@ Once it has finished, we are ready to run the quantification. Since our reads ar
 ~/salmon/bin/salmon quant -i Ensembl_hg19_salmon_index -l ISF --gcBias -1 SRR1513329_1.fastq -2 SRR1513329_1.fastq -p 4 -o SRR1513329
 ```
 
-As we mentioned at the beginning, we want the TPM values of the isoforms. SUPPA includes a script for the extraction of this column of the Salmon output (4th columns from quant.sf files)
+As we mentioned at the beginning, we want the TPM values of the isoforms. SUPPA2 includes a script for the extraction of this column of the Salmon output (4th columns from quant.sf files)
 
 ```
 # It requires python3 and pandas library (pip install pandas)
@@ -40,7 +40,7 @@ As we mentioned at the beginning, we want the TPM values of the isoforms. SUPPA 
 python ~/SUPPA/multipleFieldSelection.py -i ~/Salmon_output/*/quant.sf -k 1 -f 4 -o iso_tpm.txt
 ```
 
-For the calculation of the events, SUPPA requires a GTF file. Here we provide one from [Ensembl](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/Homo_sapiens.GRCh37.75.formatted.gtf.gz). The transcripts ids in our iso_tpm file should be equal as the ids in the GTF. We have a small script in R for formatting this ids
+For the calculation of the events, SUPPA2 requires a GTF file. Here we provide one from [Ensembl](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/Homo_sapiens.GRCh37.75.formatted.gtf.gz). The transcripts ids in our iso_tpm file should be equal as the ids in the GTF. We have a small script in R for formatting this ids
 
 ```
 ~/Rscript ~/scripts/format_Ensembl_ids.R iso_tpm.txt
@@ -51,7 +51,7 @@ For the calculation of the events, SUPPA requires a GTF file. Here we provide on
 
 ## Event calculation
 
-Before performing the PSI calculation of the events, we need to extract from the annotation the event coordinates . SUPPA generates the different AS events reading transcript and gene information from the "exon" lines and creates an ioe file.
+Before performing the PSI calculation of the events, we need to extract from the annotation the event coordinates . SUPPA2 generates the different AS events reading transcript and gene information from the "exon" lines and creates an ioe file.
 
 In this analysis, we are interested in testing all the different types of events:
 
@@ -91,13 +91,13 @@ python ~/scripts/generate_boxplot_event.py -i events.psi -e "ENSG00000149554;SE:
 ```
 ![CHEK1 Boxplot PSI](https://cloud.githubusercontent.com/assets/23315833/24456791/6a4f2724-1494-11e7-8703-06d35a3309ea.png)
 
-Indeed, we see that this decrease is also occurring in our PSI values generated with SUPPA.
+Indeed, we see that this decrease is also occurring in our PSI values generated with SUPPA2.
 
 ## Differential splicing with local events
 
 
 
-SUPPA provides another tool for performing a differential splicing analysis between multiple conditions. With our PSI file, we just need to provide the TPM and the PSI of our samples in separate files according to the condition. The user can easily perform this with the following:
+SUPPA2 provides another tool for performing a differential splicing analysis between multiple conditions. With our PSI file, we just need to provide the TPM and the PSI of our samples in separate files according to the condition. The user can easily perform this with the following:
 
 ```
 # Split the PSI and TPM files between the 2 conditions:
@@ -158,14 +158,14 @@ In this work, we further validated this clusters performing motif enrichment ana
 
 ## Differential transcript usage
 
-We have developed a new option in SUPPA in order to test differential usage of transcripts. Transcript events are important as they can describe splicing variations that are complex and cannot be encapsulated in a simple event. It's based in the same method for differential splicing with events. We can perform the same analysis on our TRA2 data. 
+We have developed a new option in SUPPA2 in order to test differential usage of transcripts. Transcript events are important as they can describe splicing variations that are complex and cannot be encapsulated in a simple event. It's based in the same method for differential splicing with events. We can perform the same analysis on our TRA2 data. 
 
 **IMPORTANT**: This functionality is still on test. If you want to try it, clone the "testing" branch.
 
 We are going to come back again to our TRA2 data. First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
 
 ```
-#Run SUPPA for obtaining the ioi file from the annotation (we will take a look just on the SE)
+#Run SUPPA2 for obtaining the ioi file from the annotation (we will take a look just on the SE)
 python ~/SUPPA-testing/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms -e SE 
 ```
 We need also to compute psi of the isoforms:
@@ -178,7 +178,7 @@ Finally, we can run the analysis of the differential transcript usage:
 ```
 #Split the PSI files between 2 conditions:
 /usr/bin/Rscript ~/scripts/split_file.R ./iso_isoform.psi SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_iso.psi TRA2_KD_iso.psi -i
-#Run SUPPA
+#Run SUPPA2
 python ~/SUPPA-testing/suppa.py diffSplice -m empirical -gc -i ./ensembl_hg19.isoforms.ioi -p ./TRA2_KD_iso.psi ./TRA2_NC_iso.psi -e ./TRA2_KD_iso.tpm ./TRA2_NC_iso.tpm -o ./TRA2_diffSplice_iso
 ```
 This is the [output](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/TRA2_diffSplice_iso.dpsi.gz). If we take a look on the transcript associated to our gene (CHEK1), we will see that there, in this occasion, there are 3 transcripts significant. Two of them overlap with the SE seen previously (ENST00000526937, ENST00000534070). Maybe that's the reason why now the dPSI is smaller on this transcripts, because it has been splitted among them (you can take a look on the transcripts associated to CHEK1 on the [UCSC Genome Browser](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr11%3A125494328%2D125501527&hgsid=587458411_LlqEajrcyZAJullbbSNKcCiov2Br):
