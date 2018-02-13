@@ -73,11 +73,11 @@ With the ioe file generated with the event cordinates, we are ready to obtain th
 python ~/SUPPA/suppa.py psiPerEvent -i ensembl_hg19.events.ioe -e iso_tpm_formatted.txt -o TRA2_events
 ```
 
-The generated file (TRA2_events.psi) contains the PSI values per event and sample. In Best et al, they identify and validated [53 human splicing factors](http://www.nature.com/article-assets/npg/ncomms/2014/140911/ncomms5760/extref/ncomms5760-s3.xlsx) which AS has been after Tra2 protein depletion. Let's choose one of them: CHEK1 (ENSG00000149554), which encodes a key DNA damage response protein. They describe a decrease in the inclusion of exon chr11:125497502-125497725 of this gene. 
+The generated file (TRA2_events.psi) contains the PSI values per event and sample. In Best et al, they identify and validated [53 human splicing factors](http://www.nature.com/article-assets/npg/ncomms/2014/140911/ncomms5760/extref/ncomms5760-s3.xlsx) which AS has been after Tra2 protein depletion: 
 
 ![53 splicing factors](https://cloud.githubusercontent.com/assets/23315833/24449710/7f48fcc0-1478-11e7-8add-9bc946329244.png)
 
-Taking into account that SRR1513329,SRR1513330 and SRR1513331 are negative controls (NC) and SRR1513332,SRR1513333 and SRR1513334 are the ones with the depletion of TRA2 proteins (KD), we look for the SE event associated to this exon in our file:
+Let's choose one of them: CHEK1 (ENSG00000149554), which encodes a key DNA damage response protein. They describe a decrease in the inclusion of exon chr11:125497502-125497725 of this gene. Taking into account that SRR1513329,SRR1513330 and SRR1513331 are negative controls (NC) and SRR1513332,SRR1513333 and SRR1513334 are the ones with the depletion of TRA2 proteins (KD), we look for the SE event associated to this exon in our file:
 
 ```
 Event_ID	SRR1513329	SRR1513330	SRR1513331	SRR1513332	SRR1513333	SRR1513334
