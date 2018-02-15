@@ -39,7 +39,7 @@ As we mentioned at the beginning, we want the TPM values of the isoforms. SUPPA2
 python ~/SUPPA/multipleFieldSelection.py -i ~/Salmon_output/*/quant.sf -k 1 -f 4 -o iso_tpm.txt
 ```
 
-For the calculation of the events, SUPPA2 requires a GTF file. Here we provide one from [Ensembl](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/Homo_sapiens.GRCh37.75.formatted.gtf.gz). The transcripts ids in our iso_tpm file should be equal as the ids in the GTF. We have a small script in R for formatting this ids
+For the calculation of the events, SUPPA2 requires a GTF file. Here we provide one from [Ensembl](https://github.com/comprna/SUPPA_supplementary_data/blob/master/annotation/Homo_sapiens.GRCh37.75.formatted.gtf.gz). The transcripts ids in our iso_tpm file should be equal as the ids in the GTF. We have a small [script](https://github.com/comprna/SUPPA/blob/master/scripts/format_Ensembl_ids.R) in R for formatting this ids
 
 ```
 ~/Rscript ~/scripts/format_Ensembl_ids.R iso_tpm.txt
