@@ -133,7 +133,7 @@ Using the PSI values in all samples, and the information of which events change 
 
 We are gonna use SUPPA2 clustering on the following dataset from Busskamp et al 2014. In this work, a 4-day time-course of differentiation of human induced pluripotent stem cell (iPSCs) into bipolar neurons is analyzed. SUPPA2 offers two density-based clustering methods: DBSCAN [5] and OPTICS [6]. OPTICS is an optimization of DBSCAN and we expect to obtain better clustering, with more computing time. Since our data is not so big, we are gonna use of OPTICS.
 
-First, we need to run differential splicing step on this data. We learned before how to do this, so we provide the .dpsi and .psivec files (just using the skipping exon (SE) events). We run the following the command:
+First, we need to run differential splicing step on this data. We learned before how to do this, so we provide the [.dpsi](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/Busskamp_multicondition.SE.dpsi.gz) and [.psivec] (https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/Busskamp_multicondition.SE.psivec.gz) files (just using the skipping exon (SE) events). We run the following the command:
 
 ```
 python ~/SUPPA/suppa.py clusterEvents --dpsi ~/additional_files/Busskamp_multicondition.SE.dpsi --psivec ~/additional_files/Busskamp_multicondition.SE.psivec --sig-threshold 0.05 --eps 0.2 --separation 0.11 -dt 0.2 --min-pts 10 --groups 1-3,4-6,7-9,10-12 -c OPTICS -o ~/Busskamp_OPTICS
