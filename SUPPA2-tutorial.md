@@ -164,8 +164,8 @@ We have developed a new option in SUPPA2 in order to test differential usage of 
 We are going to come back again to our TRA2 data. First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
 
 ```
-#Run SUPPA2 for obtaining the ioi file from the annotation (we will take a look just on the SE)
-python ~/SUPPA-testing/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms -e SE 
+#Run SUPPA2 for obtaining the ioi file from the annotation
+python ~/SUPPA-testing/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms
 ```
 We need also to compute psi of the isoforms:
 
@@ -205,7 +205,7 @@ ENSG00000149554;ENST00000534685	0.0	0.3686313686
 ENSG00000149554;ENST00000544373	0.0023022994	0.3686313686
 ```
 
-If we count the number of transcripts with differentially usage there is a total of 1.822, the double of the number of events. This evidence the fact that both analysis (events and transcripts) are complementary and don't necessary give the same information.
+If we count the number of transcripts with differential usage there is a total of 1.822, the double of the number of events. This evidence the fact that both analysis (events and transcripts) are complementary and don't necessary give the same information.
 
 
 ## References
