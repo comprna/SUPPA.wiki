@@ -1,4 +1,4 @@
-* [Transcript quantification](https://github.com/comprna/SUPPA/wiki#transcript-quantification)
+* [Transcript quantification](https://github.com/comprna/SUPPA/wiki/SUPPA2-tutorial#transcript-quantification)
   * [Index](https://github.com/comprna/SUPPA/wiki#index)
   * [Quantification](https://github.com/comprna/SUPPA/wiki#quantification)
 * [Event calculation](https://github.com/comprna/SUPPA/wiki#event-calculation)
