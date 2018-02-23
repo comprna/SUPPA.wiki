@@ -159,18 +159,16 @@ In this work, we further validated this clusters performing motif enrichment ana
 
 We have developed a new option in SUPPA2 in order to test differential usage of transcripts. Transcript events are important as they can describe splicing variations that are complex and cannot be encapsulated in a simple event. It's based in the same method for differential splicing with events. We can perform the same analysis on our TRA2 data. 
 
-**IMPORTANT**: This functionality is still on test. If you want to try it, clone the "testing" branch.
-
 We are going to come back again to our TRA2 data. First, it's necessary to obtain an ioi file from the annotation. The ioi file provides for each transcript in a gene, the set of all transcripts from that gene from which the transcript relative abundance is calculated. 
 
 ```
 #Run SUPPA2 for obtaining the ioi file from the annotation
-python ~/SUPPA-testing/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms
+python ~/SUPPA/suppa.py generateEvents -f ioi -i ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ./ensembl_hg19.isoforms
 ```
 We need also to compute psi of the isoforms:
 
 ```
-python ~/SUPPA-testing/suppa.py psiPerIsoform -g ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -e ./iso_tpm_formatted.txt -o ./iso
+python ~/SUPPA/suppa.py psiPerIsoform -g ~/annotation/Homo_sapiens.GRCh37.75.formatted.gtf -e ./iso_tpm_formatted.txt -o ./iso
 ```
 
 Finally, we can run the analysis of the differential transcript usage:
@@ -178,7 +176,7 @@ Finally, we can run the analysis of the differential transcript usage:
 #Split the PSI files between 2 conditions:
 /usr/bin/Rscript ~/scripts/split_file.R ./iso_isoform.psi SRR1513329,SRR1513330,SRR1513331 SRR1513332,SRR1513333,SRR1513334 TRA2_NC_iso.psi TRA2_KD_iso.psi -i
 #Run SUPPA2
-python ~/SUPPA-testing/suppa.py diffSplice -m empirical -gc -i ./ensembl_hg19.isoforms.ioi -p ./TRA2_KD_iso.psi ./TRA2_NC_iso.psi -e ./TRA2_KD_iso.tpm ./TRA2_NC_iso.tpm -o ./TRA2_diffSplice_iso
+python ~/SUPPA/suppa.py diffSplice -m empirical -gc -i ./ensembl_hg19.isoforms.ioi -p ./TRA2_KD_iso.psi ./TRA2_NC_iso.psi -e ./TRA2_KD_iso.tpm ./TRA2_NC_iso.tpm -o ./TRA2_diffSplice_iso
 ```
 This is the [output](https://github.com/comprna/SUPPA_supplementary_data/blob/master/additional_files/TRA2_diffSplice_iso.dpsi.gz). If we take a look on the transcript associated to our gene (CHEK1), we will see that there, in this occasion, there are 3 transcripts significant. Two of them overlap with the SE seen previously (ENST00000526937, ENST00000534070). Maybe that's the reason why now the dPSI is smaller on this transcripts, because it has been splitted among them (you can take a look on the transcripts associated to CHEK1 on the [UCSC Genome Browser](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg19&lastVirtModeType=default&lastVirtModeExtraState=&virtModeType=default&virtMode=0&nonVirtPosition=&position=chr11%3A125494328%2D125501527&hgsid=587458411_LlqEajrcyZAJullbbSNKcCiov2Br):
 
