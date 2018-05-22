@@ -1,6 +1,6 @@
 
 
-In this section we are gonna explain the usual steps for analyzing the PSI changes between 2 conditions in an available and public dataset. We hope that this tutorial will give some kind of advice to users at the time of analyzing alternative splicing (AS) on their own datasets.
+In this section we are gonna explain the usual steps for analyzing the PSI changes between 2 conditions in an available and public dataset. We hope that this tutorial will give some kind of advice to users at the time of analyzing alternative splicing (AS) on their own datasets. For more details about the software or their performance check our paper: [https://www.ncbi.nlm.nih.gov/pubmed/29571299](https://www.ncbi.nlm.nih.gov/pubmed/29571299)
 
 We are going to use the data included in [Best et al, 2015](http://www.nature.com/articles/ncomms5760)¹. In this work they analyze RNA-seq data for the knockdown of Tra2α and Tra2β in MDA-MB-231 cells and controls with 3 replicates per condition ([GSE59335](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59335)). These two RNA binding proteins have both been implicated in the regulation of AS. In this tutorial, we will show how to to study the impact on the transcriptome associated to the depletion of TRA2 using SUPPA2. 
 
