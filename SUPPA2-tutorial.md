@@ -56,7 +56,7 @@ In this analysis, we are interested in testing all the different types of events
 
 ```
 #Generate the ioe files: 
-python ~/SUPPA/suppa.py generateEvents -i annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ensembl_hg19.events -e SE SS MX RI FL
+python ~/SUPPA/suppa.py generateEvents -i annotation/Homo_sapiens.GRCh37.75.formatted.gtf -o ensembl_hg19.events -e SE SS MX RI FL -f ioe
 #Put all the ioe events in the same file:
 awk '
     FNR==1 && NR!=1 { while (/^<header>/) getline; }
