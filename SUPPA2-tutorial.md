@@ -124,7 +124,7 @@ ENSG00000149554;SE:chr11:125514163-125514407:125514538-125523641:+	0.00210207290
 ENSG00000149554;SE:chr11:125514538-125523641:125523742-125525120:+	-0.0078827407	0.37795537799999995
 ENSG00000149554;SE:chr11:125525242-125526101:125526230-125545823:+	-0.2614825116	0.0774225774
 ```
-We observe that the only one significant is the third event, that matches with the event measured in Best et al. So, we can confirm that this events is differentially spliced between this conditions.
+We observe that the only one significant is the third event, that matches with the event measured in Best et al. So, we can confirm that this event is differentially spliced between this conditions.
 
 
 ## Cluster analysis
