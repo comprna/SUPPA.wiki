@@ -74,7 +74,7 @@ python ~/SUPPA/suppa.py psiPerEvent -i ensembl_hg19.events.ioe -e iso_tpm_format
 
 Note: Transcript_IDs in the expression file must be the same as the transcript_IDs in the .ioe file, including the version numbers, otherwise it won't work.
 
-The generated file (TRA2_events.psi) contains the PSI values per event and sample. In Best et al, they identify and validated [53 human splicing factors](http://www.nature.com/article-assets/npg/ncomms/2014/140911/ncomms5760/extref/ncomms5760-s3.xlsx) which AS has been after Tra2 protein depletion: 
+The generated file (TRA2_events.psi) contains the PSI values per event and sample. In Best et al, they identify and validated [53 human splicing factors](https://static-content.springer.com/esm/art%3A10.1038%2Fncomms5760/MediaObjects/41467_2014_BFncomms5760_MOESM752_ESM.xlsx) which AS has been after Tra2 protein depletion: 
 
 ![53 splicing factors](https://cloud.githubusercontent.com/assets/23315833/24449710/7f48fcc0-1478-11e7-8add-9bc946329244.png)
 
