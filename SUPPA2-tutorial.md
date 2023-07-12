@@ -27,7 +27,7 @@ Once it has finished, we are ready to run the quantification. Since our reads ar
 
 ```
 # Example for SRR1513329
-~/salmon/bin/salmon quant -i Ensembl_hg19_salmon_index -l ISF --gcBias -1 SRR1513329_1.fastq -2 SRR1513329_1.fastq -p 4 -o SRR1513329
+~/salmon/bin/salmon quant -i Ensembl_hg19_salmon_index -l ISF --gcBias -1 SRR1513329_1.fastq -2 SRR1513329_2.fastq -p 4 -o SRR1513329
 ```
 
 As we mentioned at the beginning, we want the TPM values of the isoforms. SUPPA2 includes a script for the extraction of this column of the Salmon output (4th columns from quant.sf files)
